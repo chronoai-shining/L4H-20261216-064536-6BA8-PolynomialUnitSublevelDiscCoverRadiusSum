@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every monic complex polynomial $f\\in\\mathbb{C}[z]$ of degree $n\\ge 1$",
+      "id": "monic-complex-polynomial-of-positive-degree",
+      "lean_fragment": "∀ (p : Polynomial ℂ), p.Monic → p.natDegree ≠ 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$E_f^{(n)}=\\{z\\in\\mathbb{C}:|f(z)|\\le 1\\}$",
+      "id": "closed-unit-sublevel-set-in-the-complex-plane",
+      "lean_fragment": "{z : ℂ | ‖p.eval z‖ ≤ 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "covered by finitely many closed discs of positive radii",
+      "id": "finite-cover-by-positive-radius-closed-discs",
+      "lean_fragment": "∃ (k : ℕ) (center : Fin k → ℂ) (radius : Fin k → ℝ),\n      (∀ i, 0 < radius i) ∧\n      ({z : ℂ | ‖p.eval z‖ ≤ 1} ⊆ ⋃ i, Metric.closedBall (center i) (radius i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The centres may be anywhere in the complex plane.",
+      "id": "unrestricted-centres-in-the-complex-plane",
+      "lean_fragment": "center : Fin k → ℂ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sum_{j=1}^{k} r_j\\le 2$",
+      "id": "inclusive-sum-of-real-radii-at-most-two",
+      "lean_fragment": "(∑ i, radius i) ≤ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-751bf3b6ac3d839a57d9f1f3826cc58f6f9b9331",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the inclusive version in Problem 4.7 as a finite covering proposition with positive-radius closed discs. It expresses the question under the same radius budget and includes every point on the level where the polynomial has modulus one.",
+      "credit": "Paul Erdős proposed replacing Cartan’s constant in Some unsolved problems. His 1961 text states Cartan’s bound with a strict inequality. Hayman and Lingham phrase the bound as ‘at most’ in Problem 4.7 and credit Christian Pommerenke with two in the connected case and 2.59 in general.",
+      "motivation": "Pommerenke obtained the bound of two when the unit sublevel set is connected. The conjecture asks whether that budget also covers the full set for every monic complex polynomial of positive degree, including polynomials whose unit sublevel sets have several components.",
+      "statement": "For every monic complex polynomial $f\\in\\mathbb{C}[z]$ of degree $n\\ge 1$, can the set $E_f^{(n)}=\\{z\\in\\mathbb{C}:|f(z)|\\le 1\\}$ be covered by finitely many closed discs of positive radii $r_1,\\ldots,r_k$ with $\\sum_{j=1}^{k} r_j\\le 2$?",
+      "title": "Erdős’s radius-sum conjecture for covering polynomial unit sublevel sets"
+    },
+    "zh": {
+      "contribution": "Lean 将第 4.7 问的非严格版本固定为有限个正半径闭圆盘的覆盖命题，保留半径和至多二的上界，并覆盖多项式模长等于一的全部点。",
+      "credit": "Paul Erdős 在《一些未解问题》中提出替换 Cartan 的常数。1961 年文献用了严格不等号。Hayman 和 Lingham 在第 4.7 问采用「至多」，并把连通情形的二界和一般情形的 2.59 界归功于 Christian Pommerenke。",
+      "motivation": "Pommerenke 已为连通的单位次水平集得到半径和至多二。猜想问任意正次数的首一复多项式是否都可沿用该上界，包括单位次水平集有多个连通分支的情形。",
+      "statement": "对每个次数为 $n\\ge 1$ 的首一复多项式 $f\\in\\mathbb{C}[z]$，集合 $E_f^{(n)}=\\{z\\in\\mathbb{C}:|f(z)|\\le 1\\}$ 能否用有限个半径为正的闭圆盘覆盖，使得半径 $r_1,\\ldots,r_k$ 的总和至多为二，即 $\\sum_{j=1}^{k} r_j\\le 2$？",
+      "title": "Erdős 关于多项式单位次水平集圆盘覆盖的半径和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-064536-6BA8-PolynomialUnitSublevelDiscCoverRadiusSum",
+  "review_scope": {
+    "boundary_cases": "模长等于一和半径和等于二均可取。有限化所得的零半径圆盘在极限后可删去，因为次水平集没有孤立点。严格小于二会另外排除等号。",
+    "correspondence": {
+      "conclusion": "对给定多项式选择有限多个圆心和正半径，使整个单位次水平集包含于闭圆盘的并，有限实数半径和至多为二。",
+      "correspondence": "冻结稿的符号和 Lean 逐项相符。对可求和闭圆盘族，紧性先给出带任意小半径总增量的有限子覆盖。合并相交圆盘并以分支数控制个数后取极限，恢复原来的非严格上界。",
+      "definitions": "单位次水平集用复数范数与一的非严格比较定义。覆盖成员为复平面欧氏度量中的闭圆盘，半径是正实数。",
+      "hypotheses": "第 4.7 问以首项系数一的 n 次多项式起句。冻结题面和 Lean 均取正次数，正文两种语言均允许任意复圆心并要求覆盖模长等于一的点。",
+      "reviewer": "site-review-gX_p84vAQJ3vJrAryxfb_BSfArCSOwtZ5fyOYgp52P0",
+      "scope": "第 4.7 问的一般情形。连通子水平集的二界与一般情形的 2.59 界是该页记载的已有结论，Update 4.7 说明 Mo 对逐次数锐界的论证有缺口。1961 年换常数的严格读法是另一个端点要求。",
+      "source_statement": "Hayman–Lingham arXiv:1809.07200v2，印刷页 74、PDF 第 75 页。第 4.7 问写道 “discs, the sum of whose radii is at most 2e. It seems likely that 2e can be replaced by 2.” 页首约定该次水平集取复平面中模长至多一的全部点。"
+    },
+    "dependencies": "静态核对 import Mathlib、Polynomial.Monic、natDegree、eval、Metric.closedBall 与有限求和的用途。此复审核对源码及数学意义，Lean 内核验证由题仓 CI 承担。",
+    "domains": "多项式和取值点在复数上，半径在实数上，圆盘个数为自然数，Fin k 枚举一次每个圆盘。",
+    "nonvacuity": "每个正次复多项式都有根，根属于次水平集，因此 k 等于零的空并无法覆盖它。各正次数都有首一实例，例如 z 的相应幂。",
+    "preparer": "site-publication-751bf3b6ac3d839a57d9f1f3826cc58f6f9b9331",
+    "reviewer": "site-review-gX_p84vAQJ3vJrAryxfb_BSfArCSOwtZ5fyOYgp52P0",
+    "source_sha256": "63eb1e79111ca8c49966163252bacb25e67483d02936fb2546a9ac788b4441d7",
+    "target_digest": "b7fcdeab7de6b0cdc52fdc49532af8fb741d7f89164ea3246cb86030836a2de4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Problem 4.7 and Update 4.7, printed p. 74, PDF p. 75. The conjectured replacement gives a total radius of at most two. This formulation is in Hayman and Lingham’s arXiv version 2.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the replacement question in Some unsolved problems. Hayman and Lingham state Cartan’s bound of twice Euler’s number and report Christian Pommerenke’s bound of two for connected sublevel sets and two point five nine for general sublevel sets.",
+    "revision": "751bf3b6ac3d839a57d9f1f3826cc58f6f9b9331",
+    "sha256": "63eb1e79111ca8c49966163252bacb25e67483d02936fb2546a9ac788b4441d7"
+  },
+  "source_digest": "63eb1e79111ca8c49966163252bacb25e67483d02936fb2546a9ac788b4441d7",
+  "sources": {
+    "README.md": {
+      "sha256": "63eb1e79111ca8c49966163252bacb25e67483d02936fb2546a9ac788b4441d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Hayman and Lingham, Research Problems in Function Theory,\narXiv:1809.07200v2, Problem 4.7 (printed p. 74). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : Polynomial ℂ), p.Monic → p.natDegree ≠ 0 →\n    ∃ (k : ℕ) (center : Fin k → ℂ) (radius : Fin k → ℝ),\n      (∀ i, 0 < radius i) ∧\n      ({z : ℂ | ‖p.eval z‖ ≤ 1} ⊆ ⋃ i, Metric.closedBall (center i) (radius i)) ∧\n      (∑ i, radius i) ≤ 2\n",
+    "state": "preparing",
+    "target_digest": "b7fcdeab7de6b0cdc52fdc49532af8fb741d7f89164ea3246cb86030836a2de4"
+  },
+  "target_id": "proposition"
+}

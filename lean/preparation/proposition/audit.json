@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "次数一进入目标。次数零被排除，因此常数一的全平面次水平集不会进入目标。",
+      "clause": "monic-complex-polynomial-of-positive-degree",
+      "conclusion": "每个满足条件的多项式都必须有自己的圆盘族，可按多项式选择见证。",
+      "definitions": "Polynomial ℂ 指复系数多项式，Monic 把首项系数固定为一。",
+      "dependencies": "该前提使用 Mathlib 的 Polynomial 类型、Monic 谓词和自然数次数。",
+      "hypotheses": "natDegree 是自然数，非零恰好是至少一。结合首一假设可得原页的多项式范围。",
+      "nonvacuity": "每个正整数次数均可取该次数的复变量单项式，前提可以满足。",
+      "quantifiers": "Lean 先对每个复多项式全称量化，再把覆盖选取放在两个前提之后。",
+      "scope_and_credit": "原页以首一多项式提出一般问题。Erdős 是历史提出者，连通性只用于 Pommerenke 的特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "模长等于一的点满足非严格比较。例如 p(z)=z 时单位圆上的点必须覆盖。",
+      "clause": "closed-unit-sublevel-set-in-the-complex-plane",
+      "conclusion": "闭次水平集整体进入覆盖结论，曲线边界与内部都必须被包含。",
+      "definitions": "p.eval z 是多项式在 z 的取值，复范数是书面定义中模长的 Lean 表达。",
+      "dependencies": "该集合构造依赖 Mathlib 的复数范数和 Polynomial.eval，覆盖使用集合包含。",
+      "hypotheses": "英中题面都取单位阈值。两种正文假设都明确覆盖模长恰为一的点。",
+      "nonvacuity": "多项式的根给出模长零的集合成员。正次多项式的增长使该集合有界。",
+      "quantifiers": "集合构造遍历全部复数。包含关系要求集合中每个点都落在圆盘并中。",
+      "scope_and_credit": "闭不等式见第 4.7 问上方的统一记号，原页更新中关于边界长度的结果处理另一量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限化极限中半径为零的圆盘只覆盖单点。去掉它们后漏掉的是相对开有限集。无孤立点保证该漏集为空。",
+      "clause": "finite-cover-by-positive-radius-closed-discs",
+      "conclusion": "把可求和正半径族用总增量任意小的开圆盘膨胀，取有限子覆盖后封闭。合并相交闭圆盘时保留半径和，删去无交圆盘后至多剩次数个。圆心和半径的收敛子列给出原预算下的有限闭覆盖。",
+      "definitions": "Metric.closedBall 给出包括圆周的闭圆盘，索引上的并允许重叠和多余圆盘。",
+      "dependencies": "有限闭化依赖开映射、最大模原理、根数界和紧性。两个相交闭圆盘可沿圆心线段合为一个半径等于两半径之和的闭圆盘。",
+      "hypotheses": "非恒定性保证集合紧、等于严格次水平集的闭包且无孤立点。严格次水平集每个分支含根，可由最大模原理推出，故闭集分支数至多为次数。",
+      "nonvacuity": "每个待覆盖集合含根并且紧。空族不可能覆盖它，而一个足够大的正半径圆盘总能覆盖它，真正的约束是总预算。",
+      "quantifiers": "Lean 存在量化自然数 k 与两个 Fin k 函数，并对每个指标要求半径为正。",
+      "scope_and_credit": "第 4.7 问写 discs。以第 509 条所对应的非严格闭覆盖来固定端点，有限化只转换覆盖表示。若另外要求预算内的开圆盘，紧集上的有限开覆盖还能略缩半径，这会给出严格闭覆盖。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两个圆盘可共享圆心或相交，圆心可在集合边界上，题面和 Lean 都容许这些取值。",
+      "clause": "unrestricted-centres-in-the-complex-plane",
+      "conclusion": "只要覆盖整个集合并符合半径预算，任何一组复圆心均可作为见证。",
+      "definitions": "圆心函数取值于整个复平面，符合复平面欧氏度量下闭圆盘对圆心的类型要求。",
+      "dependencies": "圆心直接传给复平面度量中的 Metric.closedBall，取值类型为 ℂ。",
+      "hypotheses": "两种正文假设都允许圆心任取，公式也允许圆心位于次水平集之外。",
+      "nonvacuity": "p(z)=z 时可取圆心零、半径一。对于平移得到的一次多项式也可将圆心移到相应位置。",
+      "quantifiers": "center 与 radius 都在选择 k 后存在量化，每个指标可独立给出一个圆心。",
+      "scope_and_credit": "第 4.7 问未给圆心加位置约束，站点英中假设保留了这一自由度。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许半径和恰为二。有限化取极限时使用实数非严格上界的闭性，所得上界包含等号。",
+      "clause": "inclusive-sum-of-real-radii-at-most-two",
+      "conclusion": "总和以 ≤ 2 结束，与所选版本按 at most 替换常数后的半径和判据一致。",
+      "definitions": "radius 的取值为实数，有限求和直接取半径。正文的 r_j 与 Fin k 上的 radius 对应。",
+      "dependencies": "open scoped BigOperators 提供求和记法，其索引是有限类型 Fin k，比较位于实数。",
+      "hypotheses": "半径必须逐个为正，预算二对所有正次数和所有连通分支数一律适用。",
+      "nonvacuity": "一次例 p(z)=z 有半径一的覆盖。对该集合只取同心半径 1/2 的圆盘虽满足预算，却不满足覆盖。",
+      "quantifiers": "对每个多项式选定的全部圆盘，其半径在 Fin k 上各计一次，总和再与二比较。",
+      "scope_and_credit": "1961 年严格读法与本题端点有别。Pommerenke 的连通二界和一般 2.59 界都按 Hayman–Lingham 的实际适用范围归功。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7bcf4829089b9459bf26dc3ef60b6ca07a66b7823580c014427a0316bbe0bbca",
+  "repository": "lean4human/L4H-20261216-064536-6BA8-PolynomialUnitSublevelDiscCoverRadiusSum",
+  "reviewer_operation": "site-review-gX_p84vAQJ3vJrAryxfb_BSfArCSOwtZ5fyOYgp52P0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "复核 Hayman–Lingham v2 第 75 个 PDF 页及页首定义，原句明确使用半径总和，并以 at most 连接常数。替换为二保留等号。Erdős 1961 年第四节第 1 问实写 Cartan 半径和 < 2e，直接换常数可读为 < 2。冻结稿和站点管理回读都采用 v2 的至多二。Pommerenke 的连通二界与一般 2.59 界由第 4.7 问报告，Mo 的逐次数论证有缺口。对照revision 3 的管理回读，Hayman–Lingham 引文以 original-conjecture 对应本条的精确版本，Erdős 引文承载 Paul Erdős 与 sourceYear 1961 的历史归属，Cartan 定理 III 是较大的覆盖界，Erdős Problems 第 509 条是使用非严格界的索引。这些引文均无完整解答角色或已验证贡献声明。复分析、Erdős 问题、arXiv 预印本和猜想均与登记的键、类别及双语标签一致。KaTeX 0.19.1 对冻结稿和管理回读相同的英文、中文题面各五式及两种假设各一式实际生成 HTML 和 MathML，复数域、次数下界、集合关系、半径下标、求和及边界等号均正确。",
+  "source_digest": "63eb1e79111ca8c49966163252bacb25e67483d02936fb2546a9ac788b4441d7",
+  "target_id": "proposition"
+}
