@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "b7fcdeab7de6b0cdc52fdc49532af8fb741d7f89164ea3246cb86030836a2de4",
-      "source": {
-        "revision": "751bf3b6ac3d839a57d9f1f3826cc58f6f9b9331",
-        "path": "README.md",
-        "sha256": "63eb1e79111ca8c49966163252bacb25e67483d02936fb2546a9ac788b4441d7",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Problem 4.7 and Update 4.7, printed p. 74, PDF p. 75. The conjectured replacement gives a total radius of at most two. This formulation is in Hayman and Lingham’s arXiv version 2.",
-        "prior_credit": "Paul Erdős posed the replacement question in Some unsolved problems. Hayman and Lingham state Cartan’s bound of twice Euler’s number and report Christian Pommerenke’s bound of two for connected sublevel sets and two point five nine for general sublevel sets."
-      },
       "reading": {
         "en": {
           "statement": "For every monic complex polynomial $f\\in\\mathbb{C}[z]$ of degree $n\\ge 1$, can the set $E_f^{(n)}=\\{z\\in\\mathbb{C}:|f(z)|\\le 1\\}$ be covered by finitely many closed discs of positive radii $r_1,\\ldots,r_k$ with $\\sum_{j=1}^{k} r_j\\le 2$?",
@@ -35,7 +23,43 @@
           "title": "Erdős 关于多项式单位次水平集圆盘覆盖的半径和猜想",
           "value": "这道题问同一个至多二的半径和上界能否适用于任意正次数，涵盖单位次水平集有多个连通分支的情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "模长等于一和半径和等于二均可取。有限化所得的零半径圆盘在极限后可删去，因为次水平集没有孤立点。严格小于二会另外排除等号。",
+        "correspondence": {
+          "conclusion": "对给定多项式选择有限多个圆心和正半径，使整个单位次水平集包含于闭圆盘的并，有限实数半径和至多为二。",
+          "correspondence": "冻结稿的符号和 Lean 逐项相符。对可求和闭圆盘族，紧性先给出带任意小半径总增量的有限子覆盖。合并相交圆盘并以分支数控制个数后取极限，恢复原来的非严格上界。",
+          "definitions": "单位次水平集用复数范数与一的非严格比较定义。覆盖成员为复平面欧氏度量中的闭圆盘，半径是正实数。",
+          "hypotheses": "第 4.7 问以首项系数一的 n 次多项式起句。冻结题面和 Lean 均取正次数，正文两种语言均允许任意复圆心并要求覆盖模长等于一的点。",
+          "reviewer": "site-review-gX_p84vAQJ3vJrAryxfb_BSfArCSOwtZ5fyOYgp52P0",
+          "scope": "第 4.7 问的一般情形。连通子水平集的二界与一般情形的 2.59 界是该页记载的已有结论，Update 4.7 说明 Mo 对逐次数锐界的论证有缺口。1961 年换常数的严格读法是另一个端点要求。",
+          "source_statement": "Hayman–Lingham arXiv:1809.07200v2，印刷页 74、PDF 第 75 页。第 4.7 问写道 “discs, the sum of whose radii is at most 2e. It seems likely that 2e can be replaced by 2.” 页首约定该次水平集取复平面中模长至多一的全部点。"
+        },
+        "dependencies": "静态核对 import Mathlib、Polynomial.Monic、natDegree、eval、Metric.closedBall 与有限求和的用途。此复审核对源码及数学意义，Lean 内核验证由题仓 CI 承担。",
+        "domains": "多项式和取值点在复数上，半径在实数上，圆盘个数为自然数，Fin k 枚举一次每个圆盘。",
+        "evidence": {
+          "audit_sha256": "02ef1c8706c23ded0b40f7585e9cc29af5aa9540a4f72e351bee86fa4bc0883e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7bcf4829089b9459bf26dc3ef60b6ca07a66b7823580c014427a0316bbe0bbca"
+        },
+        "nonvacuity": "每个正次复多项式都有根，根属于次水平集，因此 k 等于零的空并无法覆盖它。各正次数都有首一实例，例如 z 的相应幂。",
+        "preparer": "site-publication-751bf3b6ac3d839a57d9f1f3826cc58f6f9b9331",
+        "reviewer": "site-review-gX_p84vAQJ3vJrAryxfb_BSfArCSOwtZ5fyOYgp52P0",
+        "source_sha256": "63eb1e79111ca8c49966163252bacb25e67483d02936fb2546a9ac788b4441d7",
+        "target_digest": "b7fcdeab7de6b0cdc52fdc49532af8fb741d7f89164ea3246cb86030836a2de4"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problem 4.7 and Update 4.7, printed p. 74, PDF p. 75. The conjectured replacement gives a total radius of at most two. This formulation is in Hayman and Lingham’s arXiv version 2.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the replacement question in Some unsolved problems. Hayman and Lingham state Cartan’s bound of twice Euler’s number and report Christian Pommerenke’s bound of two for connected sublevel sets and two point five nine for general sublevel sets.",
+        "revision": "751bf3b6ac3d839a57d9f1f3826cc58f6f9b9331",
+        "sha256": "63eb1e79111ca8c49966163252bacb25e67483d02936fb2546a9ac788b4441d7"
+      },
+      "state": "ready",
+      "target_digest": "b7fcdeab7de6b0cdc52fdc49532af8fb741d7f89164ea3246cb86030836a2de4"
     }
   }
 }
