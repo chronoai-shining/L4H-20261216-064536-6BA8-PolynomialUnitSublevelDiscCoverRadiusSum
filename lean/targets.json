@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-064536-6BA8-PolynomialUnitSublevelDiscCoverRadiusSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "b7fcdeab7de6b0cdc52fdc49532af8fb741d7f89164ea3246cb86030836a2de4",
+      "source": {
+        "revision": "2d29df654facc7d417fe2836fe9973f653a49cdd",
+        "path": "README.md",
+        "sha256": "33fa97af47761eaee98a9ff64fc1ded2336805a4a1cff4235023ee6e997f003e",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Problem 4.7 and Update 4.7, printed p. 74, PDF p. 75. The conjectured replacement gives a total radius of at most two. This formulation is in Hayman and Lingham’s arXiv version 2.",
+        "prior_credit": "Paul Erdős posed the replacement question in Some unsolved problems. Hayman and Lingham state Cartan’s bound of twice Euler’s number and report Christian Pommerenke’s bound of two for connected sublevel sets and two point five nine for general sublevel sets."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every monic complex polynomial $f\\in\\mathbb{C}[z]$ of degree $n\\ge 1$, can the set $E_f^{(n)}=\\{z\\in\\mathbb{C}:|f(z)|\\le 1\\}$ be covered by finitely many closed discs of positive radii $r_1,\\ldots,r_k$ with $\\sum_{j=1}^{k} r_j\\le 2$?",
+          "title": "Erdős’s radius-sum conjecture for covering polynomial unit sublevel sets",
+          "value": "The question asks whether the same radius-sum bound of two works in every positive degree, including when the unit sublevel set has several connected components."
+        },
+        "zh": {
+          "statement": "对每个次数为 $n\\ge 1$ 的首一复多项式 $f\\in\\mathbb{C}[z]$，集合 $E_f^{(n)}=\\{z\\in\\mathbb{C}:|f(z)|\\le 1\\}$ 能否用有限个半径为正的闭圆盘覆盖，使得半径 $r_1,\\ldots,r_k$ 的总和至多为二，即 $\\sum_{j=1}^{k} r_j\\le 2$？",
+          "title": "Erdős 关于多项式单位次水平集圆盘覆盖的半径和猜想",
+          "value": "这道题问同一个至多二的半径和上界能否适用于任意正次数，涵盖单位次水平集有多个连通分支的情形。"
+        }
+      }
+    }
+  }
 }
